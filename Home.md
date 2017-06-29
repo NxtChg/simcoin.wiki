@@ -1,1 +1,18 @@
-Welcome to the simcoin wiki!
+Welcome to the Simcoin wiki!
+
+_**Everything in this wiki is a work in progress, because Simcoin is being actively developed.**_
+
+_Please comment and post your ideas in our main forum thread here:_ https://simtalk.org:444/index.php?board=1.0
+
+# Intro
+
+> "For a successful technology, reality must take precedence over public relations, for nature cannot be fooled."
+> -- Richard Feynman
+
+It's not quoted often enough.
+
+# Articles
+
+* [[Social Contract]]
+* [[White Paper]]
+* [[Terminology]]
