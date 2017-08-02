@@ -16,3 +16,6 @@ It's not quoted often enough.
 * [[Social Contract]]
 * [[White Paper]]
 * [[Terminology]]
+
+
+* [[Ed25519]]
