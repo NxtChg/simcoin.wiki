@@ -77,5 +77,35 @@ If you don't want messages to be written into the log file, handle the "log" eve
 
 | Type      | Name    | Description
 |-----------|---------|-----------------------------------------------------
-| char      | code    | Optional code for the message. Default is space. Typical are: '!' = attention, '+' = positive/success, '?' = unclear, '#' = debug (logged only in debug mode).
-| char[255] | message |  Message text. Using new lines is strongly discouraged.
+| char      | **code**    | Optional code for the message. Default is space. Typical are: '!' = attention, '+' = positive/success, '?' = unclear, '#' = debug (logged only in debug mode).
+| char[255] | **message** |  Message text. Using new lines is strongly discouraged.
+
+
+### cfg
+
+```sim.cfg(action, name, value);```
+
+Gets, sets or deletes a persistent configuration variable. Also allows to enumerate all available variables.
+
+| Type      | Name   | Dir  | Description
+|-----------|--------|------|-------------------------------------------------
+| char[10]  | **action** | in     | Action to be performed. Can be: "get", "set", "enum" or "delete".
+| char[50]  | **name**   | in/out | Name of the configuration variable.
+| char[300] | **value**  | in/out | Value of the variable. Set it to the default value before calling.
+
+If such variable is not found, it will be created with the value provided, otherwise its value will be returned.
+
+By default all variables are stored in the "**simcoin.ini**" file (see [[Configuration]]).
+
+You can handle this command to provide your own storage.
+
+When enumerating, the results are returned *per calling thread* and are reset once you reach the end of enumeration, so *it's important to send this command repeatedly until an error is returned*. Otherwise the enumeration will not be reset and some resources will not be freed.
+
+For enumeration, only the name matters and it can be a mask, similar to the Windows file mask: '*' matches everything and '?' matches any single character.
+
+### cfg loaded
+
+This event is sent when configuration file is loaded for the first time or reloaded after modification.
+
+Code that caches configuration settings should listen to this event and update its settings.
+
