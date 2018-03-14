@@ -36,3 +36,46 @@ Returns the CORE_DATE structure: ```{ int year, month, day, hour, minute, second
 
 Sleeps the requested number of milliseconds.
 
+## core_cs
+
+```core_cs(action, cs);```
+
+Provides 4 actions for critical sections: "init", "enter", "leave" and "destroy".
+
+Use it to limit access to something by only one thread at a time.
+
+**cs** is an opaque object, 24 bytes in size.
+
+## core_vmem
+
+```core_vmem(action, ptr[, size[, reserve]]);```
+
+This function allows you to manage virtual memory.
+
+**action** can be:
+
+* "**alloc**" - reserves **reserve** bytes and commits the first **size** bytes of it. If you reserve and commit the same amount - set **reserve** to 0. **ptr** is not used and should be set to NULL.
+* "**commit**" - commits a section of the previously reserved block. **reserve** is not used.
+* "**release**" - releases a section of the previously committed block. **reserve** is not used.
+* "**free**" - frees the whole memory block. Only **ptr** is used.
+
+**Returns**: **ptr** or NULL on error.
+
+## core_utf
+
+```core_utf(direction, a, w, dst_len);```
+
+This function provides conversion to/from UTF-8.
+
+* **direction** can be ">" (from UTF-8 chars to wide chars) or "<" (from wide chars to UTF-8 chars)
+* **a** is the UTF-8 chars string
+* **w** is the wide chars string
+* **dst_len** is the size of the destination buffer (**in characters, not bytes!**)
+ 
+
+## core_log
+
+```core_log(path, code, message);```
+
+Logs a message with an optional code. Default code is space. Typical other codes are: '!' = attention, '+' = positive/success, '?' = unclear, '#' = debug.
+
