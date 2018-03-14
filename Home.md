@@ -21,3 +21,5 @@ It's not quoted often enough.
 * [[Ed25519]]
 
 * [[Simcore]]
+
+* [[Configuration]]
