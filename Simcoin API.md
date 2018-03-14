@@ -14,17 +14,17 @@ This interface is extremely simple, yet very flexible and it supports transparen
 
 **mode**
 
-	It can be "client", "server" or any other string (in which case the library will be in a "neutral" mode).
+It can be "client", "server" or any other string (in which case the library will be in a "neutral" mode).
 
 **version**
 
-	When your application calls sim_start() it provides the API version number it was compiled for. Then the library can route all the commands through a layer of glue code, which will provide backward compatibility for this particular version.
+When your application calls sim_start() it provides the API version number it was compiled for. Then the library can route all the commands through a layer of glue code, which will provide backward compatibility for this particular version.
 
-	This is important, because it allows applications to use the latest version of Simcoin library without the need to recompile.
+This is important, because it allows applications to use the latest version of Simcoin library without the need to recompile.
 
 **events_cb**
 
-	You can specify an events callback to listen to all passing commands. You will receive them before any tasks and will have a chance to override them.
+You can specify an events callback to listen to all passing commands. You will receive them before any tasks and will have a chance to override them.
 
 When you're done working with the library, call sim_stop() so it exits correctly.
 
@@ -61,8 +61,21 @@ The library supports multi-threading, but if you plan to send commands from mult
 
 ```sim.quit([message]);```
 
-Instructs the core to immediately stop working and release all resources.
+Instructs the library to immediately stop working and release all resources.
 
-Can be sent by the core in response to a fatal error, in which case the 'message' member will contain the proper error description and the error code in sim_cmd will be set.
+Can be sent by the library in response to a fatal error, in which case the **message** member will contain the proper error description and the error code in **sim_cmd** will be set.
 
 Host applications don't have to send this message, sim_stop() will do it for you.
+
+### log
+
+```sim.log([code,] message);```
+
+By default is handled by the "supervisor" task, which writes the message to "**simcoin.log**". You can also print these messages or do any kind of processing in the events callback.
+
+If you don't want messages to be written into the log file, handle the "log" event and do whatever logging you want.
+
+| Type      | Name    | Description
+|-----------|---------|-----------------------------------------------------
+| char      | code    | Optional code for the message. Default is space. Typical are: '!' = attention, '+' = positive/success, '?' = unclear, '#' = debug (logged only in debug mode).
+| char[255] | message |  Message text. Using new lines is strongly discouraged.
