@@ -17,9 +17,29 @@ It's not quoted often enough.
 * [[White Paper]]
 * [[Terminology]]
 
-
-* [[Ed25519]]
-
-* [[Simcore]]
-
 * [[Configuration]]
+
+# Features
+
+* [[Messages]]
+* [[Paycodes]]
+* [[Tokens]]
+* [[Account Control]]
+* [[Voting]]
+
+# Formats
+
+* [[Time Format]]
+* [[Money Format]]
+* [[Address]]
+* [[Sim Meta]] 
+* [[Transaction]]
+* [[Account]]
+* [[Block]]
+
+# Advanced
+
+* [[Genesis]]
+* [[Ed25519]]
+* [[Simcore API]]
+* [[Simcoin API]]

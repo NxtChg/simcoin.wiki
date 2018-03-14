@@ -13,3 +13,26 @@ Unless explicitly stated otherwise, all core API functions return a negative int
 ```core_time();```
 
 Returns the current time as an int64 number of microseconds since the year 2000 (to convert to the UNIX timestamp: divide by 1 million and add 946684800 to it).
+
+## core_now
+
+```core_now();```
+
+This is a special function to measure tiny, relative time intervals, in particular with the 'msecs' class. It is not tied to the system time.
+
+It returns an int64 number of microseconds. Uses QueryPerformanceCounter() internally.
+
+## core_date
+
+```core_date(date, utc);```
+
+Returns the CORE_DATE structure: ```{ int year, month, day, hour, minute, second, msec; }```
+
+**utc** can be 0 (local time) or 1 (universal coordinated time).
+
+## core_sleep
+
+```core_sleep(ms);```
+
+Sleeps the requested number of milliseconds.
+
