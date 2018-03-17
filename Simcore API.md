@@ -162,3 +162,53 @@ Finds the next file or folder matching the wildcard provided in core_fs_find().
 ```core_fs_time(path, created, modified);```
 
 Returns creation and modification timestamps for the file in our [[Time Format]].
+
+# INI Files
+
+INI files are limited to 1 Mb in size with each line being 300 bytes or less.
+
+Variable names are case-sensitive and must be shorter than 50 characters.
+
+## core_ini_get
+
+```core_ini_get(path, name, value, size);```
+
+Gets a variable by its name from the file.
+
+A variable can have multiple values:
+
+```
+name = value1
+     = value2
+     = value3
+```     
+
+in which case all values are combined with the new line ("\n") character.
+
+## core_ini_set
+
+```core_ini_set(path, name, value);```
+
+Sets a variable in the file.
+
+Multi-line variables are supported by using the "\n" character.
+
+NULL value pointer deletes this variable from the file.
+
+## core_ini_next
+
+```core_ini_next(path, mask, out, size);```
+
+This function allows enumerating INI records.
+
+The mask follows the same rules as the file mask in DOS: '*' matches everything and '?' matches any single character.
+
+Records are returned as "name=value" pairs, with no spaces around '='.
+
+Multi-line values are returned separately for each line using the same root name.
+
+It's OK to change the mask in the middle of enumeration (it will be applied from the current position on).
+
+_NOTE: You should keep iterating until this function fails, otherwise enumeration will not be reset and some resources will not be freed._
+
+This function is multi-threading safe because each thread allocates its own resources. But no more than 8 threads are allowed to enumerate at the same time.
