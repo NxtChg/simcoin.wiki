@@ -79,3 +79,16 @@ This function provides conversion to/from UTF-8.
 
 Logs a message with an optional code. Default code is space. Typical other codes are: '!' = attention, '+' = positive/success, '?' = unclear, '#' = debug.
 
+## core_randomize
+
+```core_randomize([seed]);```
+
+Seeds the random numbers generator with a 16-byte seed. If **seed** is NULL then the generator is seeded with cryptographic randomness from the system.
+
+You do not have to call this function as the generator is automatically seeded.
+
+## core_random
+
+```core_random(dst, size, cryptographic);```
+
+Generates **size** random bytes. If **cryptographic** is not 0 then the bytes are suitable for cryptographic operations (obtained from RtlCryptGenRandom() on Windows).
