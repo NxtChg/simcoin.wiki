@@ -91,4 +91,4 @@ You do not have to call this function as the generator is automatically seeded.
 
 ```core_random(dst, size, cryptographic);```
 
-Generates **size** random bytes. If **cryptographic** is not 0 then the bytes are suitable for cryptographic operations (obtained from RtlCryptGenRandom() on Windows).
+Generates **size** random bytes. If **cryptographic** is not 0 then the bytes are suitable for cryptographic operations (obtained from RtlCryptGenRandom() on Windows). Otherwise **xoroshiro128+** pseudo-RNG is used.
