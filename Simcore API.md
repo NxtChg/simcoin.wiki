@@ -92,3 +92,73 @@ You do not have to call this function as the generator is automatically seeded.
 ```core_random(dst, size, cryptographic);```
 
 Generates **size** random bytes. If **cryptographic** is not 0 then the bytes are suitable for cryptographic operations (obtained from RtlCryptGenRandom() on Windows). Otherwise **xoroshiro128+** pseudo-RNG is used.
+
+## core_crc
+
+```core_crc(bits, data, size);```
+
+Calculates CRC of various bit lengths. **bits** can be [1, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 24, 32].
+
+**Returns**: CRC or 0 if you mess up the parameters.
+
+# File System
+
+All the API functions that deal with files or folders support UTF-8 encoding.
+
+## core_fs_expand
+
+```core_fs_expand(path, out);```
+
+Makes the path lowercase and copies it to **out**, which should be at least MAX_PATH (260 bytes) in size.
+
+Expands **%APP%** into the program folder. Also expands any environmental variables enclosed in %%.
+
+## core_fs_mkdir
+
+```core_fs_mkdir(path);```
+
+Creates all the missing folders in the path.
+
+## core_fs_copy
+
+```core_fs_copy(from, to, overwrite);```
+
+Copies the file.
+
+**overwrite** can be 0 (false) or 1 (true).
+
+##core_fs_rename
+
+```core_fs_rename(from, to, overwrite);```
+
+Renames (or moves) the file.
+
+**overwrite** can be 0 (false) or 1 (true).
+
+## core_fs_remove
+
+```core_fs_remove(path);```
+
+Deletes the file. Doesn't work on folders.
+
+## core_fs_find
+
+```core_fs_find(wildcard, out, size);```
+
+Finds a file or a folder matching the wildcard.
+
+**Returns**: a handle to pass to core_fs_find_next(), as well as the name and size of the first found object. If **size** < 0 then this object is a folder.
+
+## core_fs_find_next
+
+```core_fs_find_next(handle, out, size);```
+
+Finds the next file or folder matching the wildcard provided in core_fs_find().
+
+**Returns**: 0 = no more results, 1 = found, as well as the name and size of the next found object. If **size** < 0 then this object is a folder.
+
+## core_fs_time
+
+```core_fs_time(path, created, modified);```
+
+Returns creation and modification timestamps for the file in our [[Time Format]].
