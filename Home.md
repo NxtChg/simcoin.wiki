@@ -32,7 +32,7 @@ It's not quoted often enough.
 * [[Time Format]]
 * [[Money Format]]
 * [[Address]]
-* [[Sim Meta]] 
+* [[Sim Meta]]
 * [[Transaction]]
 * [[Account]]
 * [[Block]]
@@ -43,3 +43,9 @@ It's not quoted often enough.
 * [[Ed25519]]
 * [[Simcore API]]
 * [[Simcoin API]]
+
+# Internals
+
+This section is only needed if you want to modify the internals of the system (Simcoin or Simcore libraries).
+
+* [[Tasks]]
