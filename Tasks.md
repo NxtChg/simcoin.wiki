@@ -26,7 +26,7 @@ Additionally, only one command of each type can be processed at a time.
 
 To avoid deadlocks, you can still receive commands with the same thread, though.
 
-So, for example, if you send a command to some other task inside wake_up() then that task can call you back using any commands you are subscribed to. And of course, you can send commands to yourself too.
+So, for example, if you send a command to some other task inside wake_up() then that task can call you back using any commands you are subscribed to. And of course, you can send commands to yourself as well.
 
 ### Details
 
