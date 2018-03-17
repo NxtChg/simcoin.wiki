@@ -1,5 +1,3 @@
-# Tasks
-
 The original idea for tasks was to provide light-weight multi-threading that would allow to spawn/kill tasks quickly to perform specific actions.
 
 Over the years, however, the code evolved to treat tasks like loosely coupled sub-modules (connected only by commands), responsible for different areas of the system.
@@ -14,7 +12,7 @@ After that it will receive commands via the incoming()/outgoing() virtual method
 
 It can also set a wake up time (in milliseconds from now) by calling the wake_me_in() method of the base class. When this time comes, the wake_up() virtual method will be called.
 
-The wake_up() method is called from a special tasks thread, running with 5 ms tick time, so that's your wake up granularity. 
+The wake_up() method is called from a special tasks thread, running with 5 ms tick time, so that's your wake up granularity.
 
 ## Multi-threading
 
