@@ -46,4 +46,4 @@ Here's how the send() function uses the locks:
  
 As you can see, each send() results in at least 5 critical section locks. This might seem like a lot, but due to the lightness of critical sections, this is actually nothing compared to the benefits it provides for task concurrency.
 
-Originally we only had one global critical section in the Tasks class and the code was simpler, but it also meant that any command stalled the whole system, while it was being processed!
+Originally we only had one global critical section in the Tasks class and the code was simpler, but it also meant that any command stalled the whole system while it was being processed!
