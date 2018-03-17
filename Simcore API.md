@@ -127,7 +127,7 @@ Copies the file.
 
 **overwrite** can be 0 (false) or 1 (true).
 
-##core_fs_rename
+## core_fs_rename
 
 ```core_fs_rename(from, to, overwrite);```
 
