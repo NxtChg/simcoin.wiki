@@ -99,9 +99,9 @@ By default all variables are stored in the "**simcoin.ini**" file (see [[Configu
 
 You can handle this command to provide your own storage.
 
-When enumerating, the results are returned *per calling thread* and are reset once you reach the end of enumeration, so *it's important to send this command repeatedly until an error is returned*. Otherwise the enumeration will not be reset and some resources will not be freed.
+When enumerating, the results are returned *per calling thread* and are reset once you reach the end of enumeration, so ***it's important*** to send this command repeatedly until an error is returned. Otherwise the enumeration will not be reset and some resources will not be freed.
 
-For enumeration, only the name matters and it can be a mask, similar to the Windows file mask: '*' matches everything and '?' matches any single character.
+For enumeration, only the **name** matters and it can be a mask, similar to the Windows file mask: '*' matches everything and '?' matches any single character.
 
 ### cfg loaded
 
@@ -109,3 +109,24 @@ This event is sent when configuration file is loaded for the first time or reloa
 
 Code that caches configuration settings should listen to this event and update its settings.
 
+### start task
+
+```sim.start_task(name[, args]);```
+
+Orders the supervisor to start a task. You can override this event to block any task.
+
+| Type      |  Name    | Dir  | Description
+|-----------|----------|------|----------------------------------
+| char[20]  | **name** | in   | Name of the task.
+| char[128] | **args** | in   | Task arguments.
+| int       | **id**   | out  | Task ID.
+
+## Ledger
+
+
+
+## Internal
+
+The commands documented below are not intended to be used by hosts.
+
+You shouldn't send them, because you will most definitely break something as they rely on internal structure of modules.
