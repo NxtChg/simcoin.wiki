@@ -23,7 +23,7 @@ It's not quoted often enough.
 
 This section explains how you can integrate your projects with Simcoin.
 
-* [[Integration|Integration Overview]]
+* [[Integration Overview|Integration]]
 
 # Features
 
