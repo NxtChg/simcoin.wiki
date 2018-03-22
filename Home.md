@@ -19,6 +19,12 @@ It's not quoted often enough.
 
 * [[Configuration]]
 
+# Integration
+
+This section explains how you can integrate your projects with Simcoin.
+
+* [[Integration|Integration Overview]]
+
 # Features
 
 * [[Messages]]
