@@ -132,7 +132,7 @@ Returns the account from the ledger.
 | Type      |  Name   | Dir  | Description
 |-----------|---------|------|----------------------------------
 | int64	    | id      | in   | Account ID.
-| fsAccount | account | out  | Account object of max possible size (see [[Block]]).
+| fsAccount | data    | out  | Account object of max possible size (see [[Block]]).
 
 ## Internal
 
