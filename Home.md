@@ -17,8 +17,6 @@ It's not quoted often enough.
 * [[White Paper]]
 * [[Terminology]]
 
-* [[Configuration]]
-
 # Integration
 
 This section explains how you can integrate your projects with Simcoin.
@@ -27,9 +25,10 @@ This section explains how you can integrate your projects with Simcoin.
 
 # Features
 
-* [[Messages]]
 * [[Paycodes]]
+* [[Messages]]
 * [[Tokens]]
+* [[Assets]]
 * [[Account Control]]
 * [[Voting]]
 
@@ -47,8 +46,9 @@ This section explains how you can integrate your projects with Simcoin.
 
 # Advanced
 
+* [[Configuration]]
+
 * [[Genesis]]
-* [[Ed25519]]
 * [[Simcore API]]
 * [[Simcoin API]]
 
@@ -57,3 +57,4 @@ This section explains how you can integrate your projects with Simcoin.
 This section is only needed if you want to modify the internals of the system (Simcoin or Simcore libraries).
 
 * [[Tasks]]
+* [[Ed25519]]

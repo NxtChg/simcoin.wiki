@@ -123,6 +123,12 @@ Orders the supervisor to start a task. You can override this event to block any 
 
 ## Ledger
 
+### height
+
+```sim.height();```
+
+Returns the current ledger height.
+
 ### account
 
 ```sim.account(id);```
