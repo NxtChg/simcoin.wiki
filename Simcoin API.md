@@ -123,7 +123,16 @@ Orders the supervisor to start a task. You can override this event to block any 
 
 ## Ledger
 
+### account
 
+```sim.account(id);```
+
+Returns the account from the ledger.
+
+| Type      |  Name   | Dir  | Description
+|-----------|---------|------|----------------------------------
+| int64	    | id      | in   | Account ID.
+| fsAccount | account | out  | Account object of max possible size (see [[Block]]).
 
 ## Internal
 
