@@ -10,7 +10,7 @@ Unless explicitly stated otherwise, all core API functions return a negative int
 
 ## core_time
 
-`core_time();`
+```core_time();```
 
 Returns the current time as an int64 number of microseconds since the year 2000 (to convert to the UNIX timestamp: divide by 1 million and add 946684800 to it).
 
