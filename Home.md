@@ -2,7 +2,7 @@ Welcome to the Simcoin wiki!
 
 _**Everything in this wiki is a work in progress, because Simcoin is being actively developed.**_
 
-_Please comment and post your ideas in our main forum thread here:_ https://simtalk.org:444/index.php?board=1.0
+Please comment and post your ideas in our [main forum](https://simtalk.org:444/index.php?board=1.0).
 
 # Intro
 
@@ -25,8 +25,9 @@ This section explains how you can integrate your projects with Simcoin.
 
 # Features
 
-* [[Paycodes]]
+* [[Paycodes|Address#Paycodes]]
 * [[Messages]]
+* [[Multisig]]
 * [[Tokens]]
 * [[Assets]]
 * [[Account Control]]
@@ -36,6 +37,7 @@ This section explains how you can integrate your projects with Simcoin.
 
 * [[Time Format]]
 * [[Money Format]]
+* [[Sim Bin]]
 * [[Address]]
 * [[Sim Meta]]
 * [[Transaction]]

@@ -10,7 +10,7 @@ Integration most often requires one or two activities:
 
 In Bitcoin the usual practice is to generate a new address for each customer.
 
-In Simcoin we use [[Paycodes]] instead - special codes that tell you which customer sent the transaction to your main address.
+In Simcoin we use [[paycodes|Address#Paycodes]] instead - special codes that tell you which customer sent the transaction to your main address.
 
 So the first thing you need to do is to decide how you will identify your customers.
 
